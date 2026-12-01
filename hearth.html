@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marsa — Building Care · The building you live in, quietly cared for</title>
+<meta name="description" content="Marsa is a multi-trade maintenance contractor in Dubai. AC, plumbing, electrical, fit-out, cleaning and care — one team, one number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF7F2; --cream-2:#F2EBE1; --paper:#FFFFFF; --ink:#241F1B; --body:#4A423B;
+    --muted:#7A6E63; --clay:#B4653A; --clay-d:#96502C; --line:#E3D8CA; --w:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:92px}
+  body{margin:0; background:var(--cream); color:var(--ink); font-family:Inter,system-ui,sans-serif; font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased}
+  img{display:block; max-width:100%}
+  a{color:inherit; text-decoration:none}
+  .wrap{width:100%; max-width:var(--w); margin:0 auto; padding:0 30px}
+  .serif{font-family:Fraunces,Georgia,serif; font-weight:400; letter-spacing:-.02em; line-height:1.08}
+  .label{font-family:Inter,sans-serif; font-size:10.5px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--clay)}
+  h1,h2,h3{margin:0; font-family:Fraunces,Georgia,serif; font-weight:400; letter-spacing:-.02em; line-height:1.08}
+  p{margin:0}
+  .btn{display:inline-flex; align-items:center; gap:10px; background:var(--clay); color:#fff; padding:14px 24px; border-radius:999px; font-size:14px; font-weight:500; border:1px solid var(--clay); cursor:pointer; transition:background .2s, border-color .2s}
+  .btn:hover{background:var(--clay-d); border-color:var(--clay-d)}
+  .btn.quiet{background:transparent; color:var(--ink); border-color:var(--line)}
+  .btn.quiet:hover{background:var(--ink); border-color:var(--ink); color:#fff}
+  .linkbtn{display:inline-flex; align-items:center; gap:10px; background:none; border:0; border-bottom:1px solid var(--clay); color:var(--clay); padding:0 0 4px; font:inherit; font-size:13px; font-weight:500; letter-spacing:.02em; cursor:pointer}
+
+  /* header */
+  .hd{position:sticky; top:0; z-index:60; background:rgba(250,247,242,.93); backdrop-filter:blur(12px); border-bottom:1px solid transparent; transition:border-color .2s, box-shadow .2s}
+  .hd.scrolled{border-bottom-color:var(--line); box-shadow:0 12px 30px -28px rgba(36,31,27,.6)}
+  .hd-in{display:flex; align-items:center; justify-content:space-between; gap:24px; height:80px}
+  .brand{display:flex; align-items:center; gap:11px}
+  .brand svg{width:31px; height:31px; color:var(--clay)}
+  .brand b{display:block; font-family:Fraunces,Georgia,serif; font-size:23px; font-weight:500; letter-spacing:-.02em; line-height:1}
+  .brand small{display:block; font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-top:4px}
+  .nav{display:flex; align-items:center; gap:28px}
+  .nav a.nlink{font-size:12.5px; letter-spacing:.04em; color:var(--body); padding:6px 0; border-bottom:1px solid transparent; transition:border-color .2s, color .2s}
+  .nav a.nlink:hover{color:var(--clay); border-color:var(--clay)}
+  .nav .hd-cta{font-size:13px; padding:11px 20px; border:1px solid var(--ink); border-radius:999px; transition:background .2s, color .2s}
+  .nav .hd-cta:hover{background:var(--ink); color:var(--cream)}
+  .burger{display:none; width:44px; height:44px; border:1px solid var(--line); border-radius:50%; background:transparent; padding:12px 11px; flex-direction:column; justify-content:space-between; cursor:pointer}
+  .burger span{display:block; height:1.4px; background:var(--ink)}
+
+  /* hero */
+  .hero{padding:64px 0 0; overflow:hidden}
+  .hero-grid{display:grid; grid-template-columns:1.02fr .98fr; gap:56px; align-items:center}
+  .hero .label{display:inline-flex; align-items:center; gap:10px; margin-bottom:22px}
+  .hero .label::before{content:""; width:26px; height:1px; background:var(--clay)}
+  .hero h1{font-size:clamp(42px,6vw,76px); letter-spacing:-.035em}
+  .hero h1 em{font-style:italic; color:var(--clay)}
+  .hero p.lead{margin-top:24px; font-size:16.5px; color:var(--body); max-width:42ch}
+  .hero-actions{display:flex; align-items:center; gap:14px; margin-top:28px; flex-wrap:wrap}
+  .hero-exp{display:flex; gap:34px; margin-top:40px; padding-top:24px; border-top:1px solid var(--line)}
+  .hero-exp b{display:block; font-family:Fraunces,Georgia,serif; font-size:30px; font-weight:500; line-height:1}
+  .hero-exp span{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .hero-media{position:relative}
+  .arch{position:relative; border-radius:280px 280px 4px 4px; overflow:hidden; background:var(--cream-2)}
+  .arch img{width:100%; aspect-ratio:4/5.1; object-fit:cover}
+  .hero-note{position:absolute; right:-6px; bottom:24px; background:var(--paper); border:1px solid var(--line); padding:14px 18px; font-size:11.5px; letter-spacing:.06em; color:var(--body); box-shadow:0 20px 40px -32px rgba(36,31,27,.6)}
+  .hero-note b{display:block; font-family:Fraunces,serif; font-size:17px; letter-spacing:0; color:var(--ink)}
+
+  /* about */
+  .sec{padding:88px 0}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:26px; margin-bottom:40px}
+  .sec-head h2{font-size:clamp(30px,4vw,48px); max-width:20ch}
+  .about{background:var(--cream-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start}
+  .about-lead{font-family:Fraunces,Georgia,serif; font-size:clamp(21px,2.5vw,29px); line-height:1.42; letter-spacing:-.015em}
+  .about-copy{color:var(--body); font-size:14.5px; margin-top:22px}
+  .about-copy p + p{margin-top:14px}
+  .more{display:none; margin-top:22px; padding-top:20px; border-top:1px solid var(--line)}
+  .more.show{display:block}
+  .more p{color:var(--body)}
+  .creds{display:grid; grid-template-columns:1fr 1fr; gap:0 26px; margin-top:22px}
+  .creds div{display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); padding:10px 0; font-size:12.5px}
+  .creds span:first-child{color:var(--muted)}
+  .creds span:last-child{font-weight:500; text-align:right}
+  /* before / after */
+  .ba-wrap{position:relative}
+  .ba{position:relative; aspect-ratio:4/3; overflow:hidden; border-radius:4px; --x:44%; cursor:ew-resize; background:var(--cream)}
+  .ba img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none}
+  .ba .after{position:absolute; inset:0; clip-path:inset(0 0 0 var(--x))}
+  .ba .after img{position:absolute; inset:0}
+  .ba-line{position:absolute; top:0; bottom:0; left:var(--x); width:1px; background:rgba(255,255,255,.9); pointer-events:none}
+  .ba-knob{position:absolute; top:50%; left:var(--x); transform:translate(-50%,-50%); width:42px; height:42px; border-radius:50%; background:#fff; color:var(--ink); display:grid; place-items:center; font-size:13px; letter-spacing:.08em; box-shadow:0 8px 20px -8px rgba(0,0,0,.6); pointer-events:none}
+  .ba input{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0}
+  .ba-tags{display:flex; justify-content:space-between; margin-top:10px; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .ba-tags b{color:var(--clay); font-weight:600}
+  .ba-cap{margin-top:14px; font-size:12.5px; color:var(--muted)}
+
+  /* services */
+  .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:34px 30px}
+  .card{display:block; background:transparent; border-top:1px solid var(--line); padding-top:18px}
+  .card-img{overflow:hidden; border-radius:3px; background:var(--cream-2)}
+  .card-img img{width:100%; aspect-ratio:4/3.15; object-fit:cover; transition:transform .6s}
+  .card:hover .card-img img{transform:scale(1.04)}
+  .card-meta{display:flex; align-items:center; justify-content:space-between; margin-top:15px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  .card-meta .pr{color:var(--clay); font-weight:600; letter-spacing:.06em}
+  .card h3{font-size:22px; margin-top:8px}
+  .card p{font-size:13.5px; color:var(--body); margin-top:6px; line-height:1.6}
+  .svc-foot{display:flex; justify-content:space-between; align-items:center; gap:22px; flex-wrap:wrap; margin-top:44px; padding-top:22px; border-top:1px solid var(--line)}
+  .all-wrap{display:none; margin-top:26px}
+  .all-wrap.show{display:block}
+  .all-row{display:grid; grid-template-columns:1fr 2fr auto; gap:18px; align-items:baseline; padding:15px 0; border-top:1px solid var(--line); font-size:14px}
+  .all-row:last-child{border-bottom:1px solid var(--line)}
+  .all-row .nm{font-family:Fraunces,serif; font-size:18px}
+  .all-row .ds{font-size:12.5px; color:var(--muted)}
+  .all-row .pr{font-size:12px; color:var(--clay); font-weight:600}
+
+  /* clients */
+  .clients{background:var(--ink); color:var(--cream)}
+  .clients .label{color:#D89A75}
+  .clients h2{color:var(--cream); font-size:clamp(30px,4.2vw,50px); max-width:24ch}
+  .cl-grid{display:grid; grid-template-columns:1.25fr .75fr; gap:56px; align-items:center}
+  .quote-big{font-family:Fraunces,serif; font-size:clamp(21px,2.6vw,30px); line-height:1.45; letter-spacing:-.015em; margin-top:26px}
+  .quote-big em{color:#D89A75; font-style:italic}
+  .quote-by{display:flex; align-items:center; gap:14px; margin-top:26px}
+  .quote-by .av{width:42px; height:42px; border-radius:50%; border:1px solid rgba(250,247,242,.35); display:grid; place-items:center; font-family:Fraunces,serif; font-size:15px; color:#D89A75}
+  .quote-by b{display:block; font-size:13px; font-weight:500}
+  .quote-by span{font-size:11px; color:rgba(250,247,242,.6); letter-spacing:.08em; text-transform:uppercase}
+  .reasons{border-top:1px solid rgba(250,247,242,.2)}
+  .reasons div{padding:15px 0; border-bottom:1px solid rgba(250,247,242,.2); display:flex; justify-content:space-between; gap:16px; font-size:13px}
+  .reasons b{font-weight:500}
+  .reasons span{color:rgba(250,247,242,.62); font-family:Fraunces,serif; font-size:18px}
+  .cl-logos{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:44px; padding-top:26px; border-top:1px solid rgba(250,247,242,.2)}
+  .cl-logos span{font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:rgba(250,247,242,.5)}
+
+  /* contact */
+  .contact{background:var(--paper)}
+  .ct-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:64px}
+  .ct-sub{font-size:14.5px; color:var(--body); max-width:34ch; margin-top:18px}
+  .ct-lines{margin-top:26px; border-top:1px solid var(--line)}
+  .ct-line{display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); font-size:14px}
+  .ct-line span:first-child{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding-top:4px}
+  .ct-line a:hover{color:var(--clay)}
+  form{display:grid; grid-template-columns:1fr 1fr; gap:16px 18px}
+  .fld{display:flex; flex-direction:column; gap:6px}
+  .fld.full{grid-column:1/-1}
+  label{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  input,select,textarea{width:100%; background:var(--cream); border:1px solid var(--line); color:var(--ink); padding:14px 15px; border-radius:3px; font:inherit; font-size:14px; outline:none; transition:border-color .2s, background .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--clay); background:#fff}
+  textarea{resize:vertical; min-height:110px}
+  .err,.ok{grid-column:1/-1; display:none; font-size:13px; padding:12px 14px; border-radius:3px}
+  .err{background:#FBEDE8; border:1px solid #E2B7A6; color:#8E3D1E}
+  .ok{background:#EDF4EC; border:1px solid #B6D2B2; color:#2F5A2A}
+  .form-foot{grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-top:4px}
+  .form-foot small{font-size:11.5px; color:var(--muted); max-width:34ch; line-height:1.55}
+
+  /* footer */
+  footer{background:var(--cream-2); border-top:1px solid var(--line); padding-top:64px}
+  .ft-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:46px; padding-bottom:46px}
+  .ft-msg{margin-top:18px; font-size:13.5px; color:var(--body); max-width:36ch}
+  .ft-h{font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:14px}
+  .ft-col p,.ft-col a{display:block; font-size:13.5px; color:var(--body); margin-bottom:8px}
+  .ft-col a:hover{color:var(--clay)}
+  .socials{display:flex; flex-wrap:wrap; gap:9px; margin-top:8px}
+  .socials a{width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--cream); display:grid; place-items:center; color:var(--body); transition:background .2s, border-color .2s, color .2s}
+  .socials a:hover{background:var(--clay); border-color:var(--clay); color:#fff}
+  .socials svg{width:16px; height:16px}
+  .ft-btm{border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; padding:20px 0 26px; font-size:11.5px; color:var(--muted)}
+
+  /* floating */
+  .fab{position:fixed; right:22px; bottom:22px; z-index:80; display:flex; flex-direction:column; gap:10px}
+  .fab a{position:relative; width:54px; height:54px; border-radius:50%; display:grid; place-items:center; color:#fff; box-shadow:0 14px 30px -12px rgba(36,31,27,.7); transition:transform .2s}
+  .fab a:hover{transform:translateY(-2px)}
+  .fab svg{width:23px; height:23px}
+  .fab-wa{background:#25D366}
+  .fab-call{background:var(--clay)}
+  .tip{position:absolute; right:64px; top:50%; transform:translateY(-50%); background:var(--ink); color:var(--cream); font-size:11px; white-space:nowrap; padding:7px 11px; border-radius:3px; opacity:0; pointer-events:none; transition:opacity .2s}
+  .fab a:hover .tip{opacity:1}
+
+  @media (max-width:980px){
+    .hero-grid,.about-grid,.cl-grid,.ct-grid{grid-template-columns:1fr; gap:40px}
+    .arch img{aspect-ratio:4/3}
+    .svc-grid{grid-template-columns:1fr 1fr; gap:30px 24px}
+    .ft-grid{grid-template-columns:1fr 1fr}
+    .hero-exp{gap:26px}
+  }
+  @media (max-width:860px){
+    .burger{display:flex}
+    .nav{position:absolute; top:80px; left:0; right:0; background:var(--cream); border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:0; padding:6px 30px 20px; display:none}
+    .nav.open{display:flex}
+    .nav a.nlink{font-size:15px; padding:14px 0; border-bottom:1px solid var(--line)}
+    .nav .hd-cta{margin-top:14px; text-align:center; padding:13px}
+    .hero{padding-top:40px}
+    .sec{padding:60px 0}
+    .sec-head{flex-direction:column; align-items:flex-start; gap:10px}
+    .all-row{grid-template-columns:1fr auto; gap:4px 16px}
+    .all-row .ds{grid-column:1/-1}
+    .cl-logos{grid-template-columns:1fr 1fr; gap:14px}
+    form{grid-template-columns:1fr}
+    .fld{grid-column:1/-1}
+    .ft-grid{grid-template-columns:1fr; gap:30px}
+    .fab{right:16px; bottom:16px}
+    .fab a{width:50px; height:50px}
+  }
+  @media (max-width:600px){
+    .svc-grid{grid-template-columns:1fr}
+    .hero-exp{flex-wrap:wrap; gap:20px}
+    .hero-media .hero-note{right:8px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+
+<!-- 01 · PERMANENT HEADER -->
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top" aria-label="Marsa home">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M4 28V12L16 4l12 8v16"/><path d="M11 28V17l5-3 5 3v11"/><path d="M4 28h24"/>
+      </svg>
+      <span><b>Marsa</b><small>Building Care</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="nlink" href="#top">Home</a>
+      <a class="nlink" href="#about">About</a>
+      <a class="nlink" href="#services">Services</a>
+      <a class="nlink" href="#clients">Clients</a>
+      <a class="nlink" href="#contact">Contact</a>
+      <a class="hd-cta" href="#contact">Request a call</a>
+    </nav>
+    <button class="burger" onclick="toggleNav()" id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- 02 · EXPERIENCE -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label">Since 2010 · Dubai</span>
+      <h1>The building you live in, <em>quietly cared for.</em></h1>
+      <p class="lead">Marsa keeps villas, towers and offices in good order across the Emirates — every trade on our own payroll, one number to call when something goes wrong.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">Request a call</a>
+        <a class="btn quiet" href="#services">See what we do</a>
+      </div>
+      <div class="hero-exp">
+        <div><b>16</b><span>Years in the UAE</span></div>
+        <div><b>480+</b><span>Buildings cared for</span></div>
+        <div><b>13</b><span>Trades in-house</span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="arch"><img src="assets/hearth-after.jpg" alt="A renovated living room with warm lighting and new finishes" fetchpriority="high"></div>
+      <div class="hero-note"><b>Jumeirah Villa</b>Full interior refurbishment · 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · ABOUT + VIEW MORE -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label">01 — About us</span><h2 style="margin-top:12px">One household name for every trade.</h2></div>
+      <span style="font-size:12px; color:var(--muted); letter-spacing:.1em; text-transform:uppercase">Licensed · Insured · In-house</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="about-lead">Most maintenance problems are not difficult. They are just passed between three companies who each blame the other. We removed the handoffs.</p>
+        <div class="about-copy" style="margin-top:22px">
+          <p>Marsa holds plumbing, electrical, AC, carpentry, painting and cleaning under one roof. A single site manager quotes the work, schedules the crew and signs it off — so you deal with one person, not a switchboard.</p>
+          <div class="more" id="aboutMore">
+            <p>We began in 2010 with two vans and a plumbing contract in Al Quoz. Today 64 technicians work from depots in Dubai, Sharjah and Abu Dhabi, looking after residential towers, villas, retail units and light industrial sites.</p>
+            <p>Annual contracts include scheduled inspections and a tagged asset register, so the AC that failed in August was already on a service calendar in March. Repairs carry a 30-day workmanship guarantee, and every visit ends with a photographic report.</p>
+            <div class="creds">
+              <div><span>Licence</span><span>DED 1084521</span></div>
+              <div><span>Insurance</span><span>PL &amp; WC covered</span></div>
+              <div><span>Technicians</span><span>64 in-house</span></div>
+              <div><span>Hours</span><span>07:00–22:00 daily</span></div>
+              <div><span>Emergency</span><span>4-hour response</span></div>
+              <div><span>Guarantee</span><span>30 days on labour</span></div>
+            </div>
+          </div>
+        </div>
+        <button class="linkbtn" style="margin-top:24px" data-view="View more" data-hide="Show fewer" onclick="toggleMore('aboutMore', this)" aria-expanded="false" aria-controls="aboutMore"><span class="lbl">View more</span></button>
+      </div>
+      <div class="ba-wrap">
+        <div class="ba" id="ba" style="--x:44%">
+          <img src="assets/hearth-before.jpg" alt="Living room before refurbishment, dated finishes">
+          <div class="after"><img src="assets/hearth-after.jpg" alt="The same living room after refurbishment"></div>
+          <div class="ba-line"></div><div class="ba-knob">‹ ›</div>
+          <input type="range" min="0" max="100" value="44" aria-label="Drag to compare before and after" oninput="setBA(this.value)">
+        </div>
+        <div class="ba-tags"><span><b>Before</b></span><span><b>After</b></span></div>
+        <p class="ba-cap">The same room, six weeks apart — ceilings, lighting, joinery and paint, handled by one crew.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label">02 — Our services</span><h2 style="margin-top:12px">The work we do most often.</h2></div>
+      <span style="font-size:12.5px; color:var(--muted); max-width:26ch">Fixed rates agreed before we start. No call-out surprises.</span>
+    </div>
+    <div class="svc-grid">
+      <a class="card" href="#contact">
+        <div class="card-img"><img src="assets/services/ac.jpg" alt="Technician servicing an air-conditioning unit" loading="lazy"></div>
+        <div class="card-meta"><span>Cooling</span><span class="pr">from AED 180</span></div>
+        <h3>AC &amp; Cooling</h3><p>Servicing, coil cleaning and gas top-ups for split, ducted and chiller systems.</p>
+      </a>
+      <a class="card" href="#contact">
+        <div class="card-img"><img src="assets/services/plumbing.jpg" alt="Plumber repairing pipework under a sink" loading="lazy"></div>
+        <div class="card-meta"><span>Plumbing</span><span class="pr">from AED 150</span></div>
+        <h3>Plumbing</h3><p>Leaks, blockages, pumps, tanks and water heaters — found and fixed properly.</p>
+      </a>
+      <a class="card" href="#contact">
+        <div class="card-img"><img src="assets/services/electrical.jpg" alt="Electrician testing a distribution board" loading="lazy"></div>
+        <div class="card-meta"><span>Electrical</span><span class="pr">from AED 140</span></div>
+        <h3>Electrical Care</h3><p>Fault finding, board upgrades, lighting and safety checks with a written report.</p>
+      </a>
+      <a class="card" href="#contact">
+        <div class="card-img"><img src="assets/services/fitout.jpg" alt="Painter working beneath a new gypsum ceiling" loading="lazy"></div>
+        <div class="card-meta"><span>Fit-out</span><span class="pr">from AED 95 / m²</span></div>
+        <h3>Ceilings &amp; Partitions</h3><p>Gypsum ceilings, bulkheads, glass and stud partitions, finished and painted.</p>
+      </a>
+      <a class="card" href="#contact">
+        <div class="card-img"><img src="assets/services/cleaning.jpg" alt="Cleaning team working in a living room" loading="lazy"></div>
+        <div class="card-meta"><span>Care</span><span class="pr">from AED 350</span></div>
+        <h3>Deep Cleaning</h3><p>Move-in and move-out cleans, post-handover work, upholstery and facades.</p>
+      </a>
+      <a class="card" href="#contact">
+        <div class="card-img"><img src="assets/services/cctv.jpg" alt="Technician installing a CCTV camera" loading="lazy"></div>
+        <div class="card-meta"><span>Security</span><span class="pr">from AED 450</span></div>
+        <h3>CCTV &amp; Security</h3><p>Cameras, recorders, access control and smart locks, installed and supported.</p>
+      </a>
+    </div>
+
+    <div class="all-wrap" id="allServices">
+      <div class="all-row"><span class="nm">Water Filtration</span><span class="ds">Under-sink and whole-building filters, membranes and servicing.</span><span class="pr">AED 320</span></div>
+      <div class="all-row"><span class="nm">Boiler &amp; Water Heater</span><span class="ds">Descale, repair or replace electric and gas units.</span><span class="pr">AED 250</span></div>
+      <div class="all-row"><span class="nm">Flooring</span><span class="ds">Vinyl, laminate, tile repair and new skirting.</span><span class="pr">AED 85 / m²</span></div>
+      <div class="all-row"><span class="nm">Painting &amp; Wallpaper</span><span class="ds">Interior and exterior paint, wallpaper and texture finishes.</span><span class="pr">AED 22 / m²</span></div>
+      <div class="all-row"><span class="nm">Carpentry &amp; Furniture</span><span class="ds">Doors, wardrobes, kitchen units, assembly and repairs.</span><span class="pr">AED 280</span></div>
+      <div class="all-row"><span class="nm">Interior Care</span><span class="ds">Sofa and mattress cleaning, stone polishing, curtain care.</span><span class="pr">AED 200</span></div>
+      <div class="all-row"><span class="nm">Handyman &amp; Odd Jobs</span><span class="ds">Shelves, seals, hinges, silicone, rails and small fittings.</span><span class="pr">AED 120</span></div>
+    </div>
+    <div class="svc-foot">
+      <button class="linkbtn" data-view="View all services" data-hide="Show fewer" onclick="toggleMore('allServices', this)" aria-expanded="false" aria-controls="allServices"><span class="lbl">View all services</span></button>
+      <span style="font-size:13px; color:var(--muted)">Annual care plans from <b style="color:var(--ink); font-weight:500">AED 349 / month</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · CLIENTS / WHY US -->
+<section class="sec clients" id="clients">
+  <div class="wrap">
+    <div class="cl-grid">
+      <div>
+        <span class="label">03 — Our clients</span>
+        <h2 style="margin-top:12px">Buildings stay with us because the phone gets answered.</h2>
+        <p class="quote-big">“We handed them eleven buildings mid-contract. Within a month every asset was tagged, and <em>we stopped chasing three suppliers for one problem.</em>”</p>
+        <div class="quote-by"><span class="av">NR</span><div><b>Nadia R.</b><span>Portfolio Manager · Business Bay</span></div></div>
+      </div>
+      <div>
+        <div class="reasons">
+          <div><b>Contract renewal</b><span>98%</span></div>
+          <div><b>Emergency response</b><span>4 hrs</span></div>
+          <div><b>First-visit fix rate</b><span>94%</span></div>
+          <div><b>Buildings under care</b><span>480+</span></div>
+        </div>
+        <div style="font-size:12px; color:rgba(250,247,242,.6); margin-top:18px; line-height:1.6">All trades in-house · one manager per site · fixed published rates · photographic reports.</div>
+      </div>
+    </div>
+    <div class="cl-logos"><span>Al Quoz Holdings</span><span>Meridian Properties</span><span>Bayline Facilities</span><span>Cedar &amp; Co.</span></div>
+  </div>
+</section>
+
+<!-- 06 · CONTACT -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label">04 — Contact</span><h2 style="margin-top:12px">Tell us what needs doing.</h2></div>
+      <span style="font-size:12.5px; color:var(--muted); max-width:26ch">We answer within one working hour. Emergencies, any hour.</span>
+    </div>
+    <div class="ct-grid">
+      <div>
+        <p class="ct-sub">Prefer to talk? Call the desk, or send the details and we will come back with a fixed price and a visit time.</p>
+        <div class="ct-lines">
+          <div class="ct-line"><span>Telephone</span><a href="tel:+971504128890">+971 50 412 8890</a></div>
+          <div class="ct-line"><span>WhatsApp</span><a href="https://wa.me/971504128890?text=Hello%20Marsa%2C%20I%20need%20a%20maintenance%20quote." target="_blank" rel="noopener">Message us</a></div>
+          <div class="ct-line"><span>Email</span><a href="mailto:hello@marsa.ae">hello@marsa.ae</a></div>
+          <div class="ct-line"><span>Hours</span><span>07:00 – 22:00, seven days</span></div>
+          <div class="ct-line"><span>Office</span><span>Al Quoz Ind. 3, Dubai</span></div>
+        </div>
+      </div>
+      <form id="lead" onsubmit="return sendLead(event)" novalidate>
+        <div class="fld"><label for="h-name">Your name</label><input id="h-name" type="text" placeholder="Full name" autocomplete="name"></div>
+        <div class="fld"><label for="h-phone">Mobile</label><input id="h-phone" type="tel" placeholder="+971 5x xxx xxxx" autocomplete="tel"></div>
+        <div class="fld full"><label for="h-service">How can we help</label>
+          <select id="h-service">
+            <option>AC &amp; Cooling</option><option>Plumbing</option><option>Electrical Care</option>
+            <option>Ceilings, Partitions &amp; Fit-out</option><option>Deep Cleaning</option><option>CCTV &amp; Security</option>
+            <option>Flooring · Painting · Carpentry</option><option>Annual care plan</option><option>Something else</option>
+          </select>
+        </div>
+        <div class="fld full"><label for="h-msg">A few details</label><textarea id="h-msg" placeholder="Where is the property, and what is happening?"></textarea></div>
+        <div class="err" id="h-err" role="alert"></div>
+        <div class="ok" id="h-ok" role="status">Opening WhatsApp with your details — press send there and we will take it from there.</div>
+        <div class="form-foot">
+          <small>We use your number only to reply to this request. Submitting opens WhatsApp with the form pre-filled.</small>
+          <button class="btn" type="submit">Send request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 28V12L16 4l12 8v16"/><path d="M11 28V17l5-3 5 3v11"/><path d="M4 28h24"/></svg>
+          <span><b>Marsa</b><small>Building Care</small></span>
+        </a>
+        <p class="ft-msg">One call for every trade — planned maintenance, reactive repairs and fit-out across the UAE. Licensed, insured, in-house.</p>
+        <div class="socials" aria-label="Marsa on social media">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.2c0-.9.3-1.5 1.6-1.5h1.3V5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7z"/></svg></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.6A1.8 1.8 0 1 1 6.5 5a1.8 1.8 0 0 1 0 3.6zM5 10h3v9H5zm5 0h2.9v1.3c.4-.7 1.4-1.6 3-1.6 2.3 0 3.1 1.5 3.1 3.9V19h-3v-4.6c0-1.1-.4-1.8-1.4-1.8-.8 0-1.3.5-1.6 1.1-.1.2-.1.5-.1.9V19h-3z"/></svg></a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.1 1.5 3.3 3.5 3.5v2.7c-1.3 0-2.5-.4-3.5-1.1v5.6c0 3.4-2.6 5.7-5.6 5.3-2.6-.3-4.4-2.6-4.2-5.2.2-2.7 2.6-4.7 5.3-4.4v2.9c-.4-.1-.9-.2-1.3-.1-1.2.2-2.1 1.2-2 2.4.1 1.2 1.1 2.1 2.3 2 1.2 0 2.1-1 2.1-2.2V3z"/></svg></a>
+          <a href="https://wa.me/971504128890" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.4-.2-2.4.6.6-2.3-.3-.4A7.2 7.2 0 0 1 12 4.8zm-3.1 3.4c-.2 0-.5.1-.7.3-.3.3-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.6 3.9 3.6 1.9.8 2.3.7 2.7.6.4 0 1.3-.6 1.5-1.1.2-.5.2-1 .1-1.1l-.8-.4c-.2-.1-.6-.2-.8.1-.2.3-.6.8-.8.9-.2.2-.3.2-.6.1s-1-.4-1.9-1.2c-.7-.6-1.1-1.3-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4z"/></svg></a>
+          <a href="https://google.com/maps" target="_blank" rel="noopener" aria-label="Google Business" title="Google Business"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 2.4 14.6 0 17M12 3.5c-2.4 2.4-2.4 14.6 0 17"/></svg></a>
+        </div>
+      </div>
+      <div class="ft-col">
+        <div class="ft-h">Find us</div>
+        <p>Office 1204<br>Al Quoz Industrial 3<br>Dubai, United Arab Emirates</p>
+        <p style="margin-top:12px">Sat–Thu 07:00–22:00<br>Emergency line 24/7</p>
+        <div class="ft-h" style="margin-top:20px">Coverage</div>
+        <p>Dubai · Sharjah · Abu Dhabi</p>
+      </div>
+      <div class="ft-col">
+        <div class="ft-h">Talk to us</div>
+        <a href="tel:+971504128890">+971 50 412 8890</a>
+        <a href="https://wa.me/971504128890" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:hello@marsa.ae">hello@marsa.ae</a>
+        <div class="ft-h" style="margin-top:20px">Company</div>
+        <p>Licence DED 1084521</p>
+        <p>marsa.ae</p>
+      </div>
+    </div>
+    <div class="ft-btm">
+      <span>© 2026 Marsa Building Care. All rights reserved.</span>
+      <span>Licensed contractor · Dubai Municipality approved</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 08 · PERMANENT FLOATING ACTIONS -->
+<div class="fab">
+  <a class="fab-wa" href="https://wa.me/971504128890?text=Hello%20Marsa%2C%20I%20need%20a%20maintenance%20quote." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.4-.2-2.4.6.6-2.3-.3-.4A7.2 7.2 0 0 1 12 4.8zm-3.1 3.4c-.2 0-.5.1-.7.3-.3.3-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.6 3.9 3.6 1.9.8 2.3.7 2.7.6.4 0 1.3-.6 1.5-1.1.2-.5.2-1 .1-1.1l-.8-.4c-.2-.1-.6-.2-.8.1-.2.3-.6.8-.8.9-.2.2-.3.2-.6.1s-1-.4-1.9-1.2c-.7-.6-1.1-1.3-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4z"/></svg>
+    <span class="tip">WhatsApp us</span>
+  </a>
+  <a class="fab-call" href="tel:+971504128890" aria-label="Call Marsa">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.25 1z"/></svg>
+    <span class="tip">Call now</span>
+  </a>
+</div>
+
+<script>
+  function toggleNav(){
+    var n=document.getElementById('nav'), b=document.getElementById('burger');
+    var open=n.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.querySelectorAll('#nav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('nav').classList.remove('open');
+      document.getElementById('burger').setAttribute('aria-expanded','false');
+    });
+  });
+
+  function toggleMore(id, btn){
+    var el=document.getElementById(id);
+    var open=el.classList.toggle('show');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.querySelector('.lbl').textContent = open ? btn.dataset.hide : btn.dataset.view;
+    if(open){ setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 30); }
+  }
+
+  function setBA(v){
+    document.getElementById('ba').style.setProperty('--x', v + '%');
+  }
+
+  window.addEventListener('scroll', function(){
+    document.getElementById('hd').classList.toggle('scrolled', window.scrollY > 8);
+  }, {passive:true});
+
+  function sendLead(e){
+    e.preventDefault();
+    var name=document.getElementById('h-name').value.trim();
+    var phone=document.getElementById('h-phone').value.trim();
+    var service=document.getElementById('h-service').value;
+    var msg=document.getElementById('h-msg').value.trim();
+    var err=document.getElementById('h-err'), ok=document.getElementById('h-ok');
+    err.style.display='none'; ok.style.display='none';
+    var bad=[];
+    if(name.length<2) bad.push('your name');
+    if(!/^[+0-9][0-9\s\-()]{6,}$/.test(phone)) bad.push('a valid mobile number');
+    if(msg.length<5) bad.push('a short description of the job');
+    if(bad.length){ err.textContent='Please add '+bad.join(', ')+'.'; err.style.display='block'; return false; }
+    var text='New enquiry — Marsa\n\nName: '+name+'\nMobile: '+phone+'\nService: '+service+'\nDetails: '+msg;
+    window.open('https://wa.me/971504128890?text='+encodeURIComponent(text),'_blank','noopener');
+    ok.style.display='block';
+    document.getElementById('lead').reset();
+    return false;
+  }
+</script>
+</body>
+</html>
